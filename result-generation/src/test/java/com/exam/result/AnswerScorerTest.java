@@ -3,11 +3,12 @@ package com.exam.result;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.exam.examination.Question;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class AnswerScorerTest {
 
-    private final Question mcq = Question.multipleChoice("Q1", "Which lock allows many readers?", "B", 2);
+    private final Question mcq = Question.multipleChoice("Q1", "Which lock allows many readers?", List.of("A", "B", "C", "D"), "B", 2);
     private final Question shortAnswer = Question.shortAnswer("Q2", "What does a semaphore do?",
             "limits concurrent access to shared resource", 4);
 

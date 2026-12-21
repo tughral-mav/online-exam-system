@@ -5,3 +5,4 @@ target/
 .scannerwork/
 *.log
 docs/tdd/*.log
+HANDOFF.md

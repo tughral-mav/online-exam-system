@@ -83,6 +83,13 @@ students ──submit──▶ SubmissionService ──put──▶ SubmissionQu
 - Commit messages follow Conventional Commits (`feat:`, `test:`, `refactor:`, `ci:`, `fix:`).
 - GitHub Actions builds and tests every push.
 
+## CI pipeline
+
+![Successful GitHub Actions run](docs/images/ci-pipeline-success.png)
+
 ## SonarQube
 
-See [docs/SONARQUBE.md](docs/SONARQUBE.md).
+Quality gate passed: 0 open issues, A ratings for security, reliability and maintainability,
+0% duplication. Details are in [docs/SONARQUBE.md](docs/SONARQUBE.md).
+
+![SonarQube summary](docs/images/sonarqube-overall.png)

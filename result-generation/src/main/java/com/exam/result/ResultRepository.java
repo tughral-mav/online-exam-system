@@ -28,7 +28,7 @@ public class ResultRepository {
      *
      * @return {@code true} if stored, {@code false} if it was a duplicate and ignored
      */
-    public boolean record(ExamResult result) {
+    public boolean save(ExamResult result) {
         lock.writeLock().lock();
         try {
             return results.putIfAbsent(new ResultKey(result.studentId(), result.examId()), result) == null;

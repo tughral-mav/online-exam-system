@@ -36,4 +36,16 @@ public final class AdjustableClock extends Clock {
     public Clock withZone(ZoneId zone) {
         return this;
     }
+
+    // Two adjustable clocks are only "equal" if they are the same object: each one can be
+    // moved independently, so equal times now would not mean equal times later.
+    @Override
+    public boolean equals(Object other) {
+        return this == other;
+    }
+
+    @Override
+    public int hashCode() {
+        return System.identityHashCode(this);
+    }
 }

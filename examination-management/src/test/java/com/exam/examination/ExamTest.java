@@ -15,7 +15,7 @@ class ExamTest {
     private static final Instant DEADLINE = Instant.parse("2026-12-21T10:00:00Z");
 
     private final Exam exam = new Exam("SE423", "Software Construction", List.of(
-            Question.multipleChoice("Q1", "Which lock allows many readers?", "B", 2),
+            Question.multipleChoice("Q1", "Which lock allows many readers?", List.of("A", "B", "C", "D"), "B", 2),
             Question.shortAnswer("Q2", "Define cohesion", "how related a module's responsibilities are", 3)),
             OPENS, DEADLINE);
 
@@ -64,5 +64,12 @@ class ExamTest {
 
         assertTrue(catalog.find("SE423").isPresent());
         assertThrows(IllegalArgumentException.class, () -> catalog.schedule(exam));
+    }
+
+    @Test
+    void correctOptionMustBeOneOfTheChoices() {
+        List<String> options = List.of("A", "B");
+        assertThrows(IllegalArgumentException.class,
+                () -> Question.multipleChoice("Q9", "Pick", options, "Z", 1));
     }
 }

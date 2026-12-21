@@ -28,8 +28,8 @@ class AnswerEvaluatorTest {
 
     private final ExecutorService executor = Executors.newFixedThreadPool(8);
     private final Exam exam = new Exam("SE423", "Software Construction", List.of(
-            Question.multipleChoice("Q1", "Pick B", "B", 4),
-            Question.multipleChoice("Q2", "Pick D", "D", 4),
+            Question.multipleChoice("Q1", "Pick B", List.of("A", "B", "C", "D"), "B", 4),
+            Question.multipleChoice("Q2", "Pick D", List.of("A", "B", "C", "D"), "D", 4),
             Question.shortAnswer("Q3", "Define a semaphore", "limits concurrent access", 2)),
             OPENS, OPENS.plusSeconds(3600));
 

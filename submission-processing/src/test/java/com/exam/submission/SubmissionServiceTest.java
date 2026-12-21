@@ -39,7 +39,7 @@ class SubmissionServiceTest {
     void setUp() {
         students.enrol(new Student("S1", "Ali"));
         exams.schedule(new Exam("SE423", "Software Construction",
-                List.of(Question.multipleChoice("Q1", "Pick B", "B", 1)), OPENS, DEADLINE));
+                List.of(Question.multipleChoice("Q1", "Pick B", List.of("A", "B", "C", "D"), "B", 1)), OPENS, DEADLINE));
     }
 
     private SubmissionService serviceAt(Instant now) {

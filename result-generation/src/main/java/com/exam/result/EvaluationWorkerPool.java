@@ -95,7 +95,7 @@ public class EvaluationWorkerPool {
         // taking the next submission. That gives back-pressure: no worker races ahead and
         // piles up unfinished evaluations in memory.
         evaluator.evaluate(submission, exam.get())
-                .thenAccept(results::record)
+                .thenAccept(results::save)
                 .exceptionally(error -> {
                     recordFailure(submission, error);
                     return null;

@@ -22,6 +22,8 @@ The web app has three tabs:
 - **Results:** marks, percentage, grade and pass/fail. The tab refreshes itself.
 - **Concurrency Demo:** pick a number of students and run them all at once.
 
+![Take Exam tab](docs/images/ui-take-exam.png)
+
 ## Modules
 
 | Module | Responsibility | Depends on |
@@ -66,7 +68,8 @@ students ──submit──▶ SubmissionService ──put──▶ SubmissionQu
 
 ## Tests
 
-72 JUnit 5 tests run on every `mvn package`.
+72 JUnit 5 tests run on every `mvn package`. All pass; see [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md) for the
+full results and the concurrency demo output.
 
 | Area | Test class | Covers |
 |---|---|---|

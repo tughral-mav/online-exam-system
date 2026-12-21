@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.exam</groupId>
+        <artifactId>online-exam-system</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>exam-app</artifactId>
+    <name>Exam Application</name>
+    <dependencies>
+        <dependency><groupId>com.exam</groupId><artifactId>student-management</artifactId></dependency>
+        <dependency><groupId>com.exam</groupId><artifactId>examination-management</artifactId></dependency>
+        <dependency><groupId>com.exam</groupId><artifactId>submission-processing</artifactId></dependency>
+        <dependency><groupId>com.exam</groupId><artifactId>result-generation</artifactId></dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.1</version>
+                <configuration>
+                    <archive><manifest><mainClass>com.exam.app.ExamSimulation</mainClass></manifest></archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -17,14 +17,27 @@
         <dependency><groupId>com.exam</groupId><artifactId>result-generation</artifactId></dependency>
     </dependencies>
     <build>
+        <finalName>exam-app</finalName>
         <plugins>
+            <!-- Packages the app and the four modules into one runnable jar: java -jar exam-app.jar -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-jar-plugin</artifactId>
-                <version>3.4.1</version>
-                <configuration>
-                    <archive><manifest><mainClass>com.exam.app.ExamSimulation</mainClass></manifest></archive>
-                </configuration>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.5.3</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals><goal>shade</goal></goals>
+                        <configuration>
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>com.exam.app.ExamApplication</mainClass>
+                                </transformer>
+                            </transformers>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
